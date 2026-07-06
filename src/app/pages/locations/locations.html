@@ -1,0 +1,18 @@
+<div class="body">
+    <h1 class="title">Guild Hunting Locations</h1>
+    <p class="subtitle">
+        Explore the Guild's known hunting grounds and the formidable monsters that inhabit them.
+    </p>
+    <div class="location-grid">
+        <div class="location-card" *ngFor="let location of locations">
+            <img [src]="location.image">
+            <div class="content">
+                <h2>{{ location.name }}</h2>
+                <p><strong>Environment: </strong>{{ location.environment }}</p>
+                <p><strong>Native Monsters: </strong></p>
+                <p>{{ location.monsters }}</p>
+                <p>{{ location.description }}</p>
+            </div>
+        </div>
+    </div>
+</div>
