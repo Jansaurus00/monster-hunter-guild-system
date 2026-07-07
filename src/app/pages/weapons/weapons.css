@@ -32,15 +32,16 @@ h1 {
     
 .weapon-card {
     background:#232323;
-    border:2px solid #d4af37;
+    border:2px solid #d4af376c;
     border-radius:15px;
     padding:20px;
     text-align:center;
     transition:.3s;
 }
     
-.weapon-card:hove {
+.weapon-card:hover {
     transform:translateY(-8px);
+    border:2px solid #d4af37;
     box-shadow:0 0 20px rgba(212,175,55,.5);
 }
     

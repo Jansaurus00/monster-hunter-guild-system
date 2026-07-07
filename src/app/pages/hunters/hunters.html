@@ -1,33 +1,88 @@
 <div class="hunters-page">
-    <div class="overlay">
-        <h1>Hunter Registry</h1>
-        <p class="subtitle">
-            Register and manage elite hunters of the Seliana Guild
-        </p>
+    <h1 class="title">Hunter Registration</h1>
 
-        <div class="form-card">
-            <h2>Hunter Registration</h2>
-            <form>
-                <input type="text" placeholder="Hunter Name" [(ngModel)]="hunter.name" name="name">
-                <input type="number" placeholder="Hunter Rank" [(ngModel)]="hunter.rank" name="rank">
-                <input type="text" placeholder="Main Weapon" [(ngModel)]="hunter.weapon" name="weapon">
-                <input type="text" placeholder="Guild Email" [(ngModel)]="hunter.email" name="email">
-                <button type="button" (click)="selectedId ? updateHunter() : addHunter()"> {{ selectedId ? 'Update Hunter' : 'Register Hunter'}} </button>
-            </form>
-        </div>
+    <p class="subtitle">
+        Register hunters into the Guild database
+    </p>
 
-        <h2 class="registry-title">Registered Hunter</h2>
-        <div class="hunter-grid">
-            <div class="hunter-card" *ngFor="let hunter of hunters">
-                <h3>{{ hunter.name }}</h3>
-                <p><strong>Rank: </strong>{{ hunter.rank }}</p>
-                <p><strong>Weapon: </strong>{{ hunter.weapon }}</p>
-                <p><strong>Email: </strong>{{ hunter.email }}</p>
+    <div class="hunter-form">
+        <input 
+            type="text"
+            placeholder="Hunter Name"
+            [(ngModel)]="hunter.name"
+            name="name">
 
-                <div class="buttons">
-                    <button class="edit-btn" (click)="editHunter(hunter)">Edit</button>
-                    <button class="delete-btn" (click)="deleteHunter(hunter._id)">Delete</button>
-                </div>
+        <input 
+            type="text"
+            placeholder="Hunter Rank"
+            [(ngModel)]="hunter.rank"
+            name="rank">
+
+        <select 
+            [(ngModel)]="hunter.weapon"
+            name="weapon">
+
+            <option value=""><strong>Select Weapon</strong></option>
+            <option>Great Sword</option>
+            <option>Long Sword</option>
+            <option>Sword & Shield</option>
+            <option>Dual Blades</option>
+            <option>Hammer</option>
+            <option>Hunting Horn</option>
+            <option>Lance</option>
+            <option>Gunlance</option>
+            <option>Switch Axe</option>
+            <option>Charge Blade</option>
+            <option>Insect Glaive</option>
+            <option>Light Bowgun</option>
+            <option>Heavy Bowgun</option>
+            <option>Bow</option>
+        
+    </select>   
+
+        <input 
+            type="email"
+            placeholder="Hunter email"
+            [(ngModel)]="hunter.email"
+            name="email">
+
+        <button
+            *ngIf="!selectedId"
+            (click)="addHunter()">
+            Register Hunter
+        </button>
+
+        <button
+            *ngIf="selectedId"
+            (click)="updateHunter()">
+            Update Hunter
+        </button>
+
+        <button
+            *ngIf="selectedId"
+            type="button"
+            class="cancel"
+            (click)="selectedId=''; hunter={name:'',rank:'',weapon:'',email:''}">
+            Cancel
+        </button>
+    </div>
+
+    <h2 class="section-title">
+        Registered Hunters
+    </h2>
+
+    <div class="hunter-grid">
+        <div class="hunter-card" *ngFor="let hunter of hunters">
+            <h2>{{ hunter.name }}</h2>
+            <p><strong>Rank: </strong>{{ hunter.rank }}</p>
+            <p><strong>Weapon: </strong>{{ hunter.weapon }}</p>
+            <p><strong>Email: </strong>{{ hunter.email }}</p>
+
+            <div class="buttons">
+
+                <button class="edit" (click)="editHunter(hunter)">Edit</button>
+                <button class="delete" (click)="deleteHunter(hunter._id)">Delete</button>
+
             </div>
         </div>
     </div>

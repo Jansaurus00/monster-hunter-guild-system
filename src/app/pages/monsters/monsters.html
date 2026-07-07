@@ -1,1 +1,20 @@
-<p>monsters works!</p>
+<div class="monsters-page">
+    <div class="overlay">
+        <h1>Monster Encyclopedia</h1>
+
+        <p class="subtitle">
+            Learn about the powerful monsters encountered throughout the New World or beyond.
+        </p>
+
+        <div class="monster-grid">
+            <div class="monster-card" *ngFor="let monster of monsters">
+                <img [src]="monster.image" [alt]="monster.name">
+                <h2>{{ monster.name }}</h2>
+                <p><strong>Species:</strong> {{ monster.species }} </p>
+                <p><strong>Threat Level:</strong> {{ monster.threat }} </p>
+                <p><strong>Habitat:</strong> {{ monster.habitat }} </p>
+                <p>{{ monster.description }} </p>
+            </div>
+        </div>
+    </div>
+</div>

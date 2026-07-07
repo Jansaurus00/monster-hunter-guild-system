@@ -1,0 +1,62 @@
+.monsters-page {
+    min-height: 100vh;
+    background-image: url('/images/monsters/guidinglands.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.overlay {
+    min-height: 100vh;
+    background: rgba(0, 0, 0, .75);
+    padding: 120px 40px;
+}
+
+h1 {
+    color: #d4af37;
+    text-align: center;
+    font-size: 48px;
+}
+
+.subtitle {
+    color: whitesmoke;
+    text-align: center;
+    font-size: 40px;
+}
+
+.monster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 25px;
+}
+
+.monster-card {
+    background:#232323;
+    border:2px solid #ff00001e;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    transition:.3s;
+}
+
+.monster-card:hover {
+    transform: translateY(-8px);
+    border:2px solid #ff0000b7;
+    box-shadow: 0 0 20px rgba(255, 37, 37, 0.596);
+}
+
+.monster-card img {
+    width: 220px;
+    height: 220px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.monster-card h2 {
+    color: #d4af37;
+}
+
+.monster-card p {
+    color: whitesmoke;
+}
+
